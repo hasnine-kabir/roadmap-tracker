@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Roadmap Tracker</title>
+<meta name="theme-color" content="#0e0e11">
+<meta name="description" content="Build your own roadmap, track daily tasks and long-term progress">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roadmap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Tabler-Icons-Webfont/1.0/tabler-icons.min.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="avatar"><i class="ti ti-route" style="font-size:16px"></i></div>
+      <span class="appname">Roadmap tracker</span>
+    </div>
+    <div class="status-row" id="sync-status"><span class="saving-dot"></span>saved on device</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard</div>
+    <div class="tab" data-tab="tasks"><i class="ti ti-checkbox"></i>Tasks</div>
+    <div class="tab" data-tab="progress"><i class="ti ti-trending-up"></i>Progress</div>
+    <div class="tab" data-tab="log"><i class="ti ti-notebook"></i>Log</div>
+    <div class="tab" data-tab="tracks"><i class="ti ti-map"></i>Tracks</div>
+  </div>
+
+  <div class="body">
+
+    <div class="install-banner" id="install-banner">
+      <span>Install this app on your home screen for the full experience.</span>
+      <button id="install-btn">Install</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="s-dashboard" class="section active">
+      <div class="countdown-strip" id="countdown-strip">
+        <div class="cd-left">
+          <div class="cd-title" id="cd-title-text">Set your next deadline</div>
+          <div class="cd-sub" id="cd-sub-text">Tap to edit</div>
+        </div>
+        <div>
+          <div class="cd-days" id="cd-num">—</div>
+          <div class="cd-label">DAYS LEFT</div>
+        </div>
+      </div>
+      <div class="card" id="cd-edit-card" style="display:none">
+        <div class="card-title"><i class="ti ti-target ic"></i>Set deadline</div>
+        <input type="text" id="cd-label-input" placeholder="e.g. exam date, launch date" style="margin-bottom:10px">
+        <div class="form-row">
+          <input type="date" id="cd-date-input">
+          <button class="btn btn-accent" id="cd-save-btn" style="flex:0 0 auto;width:auto;padding:11px 16px">Save</button>
+        </div>
+      </div>
+      <div class="metric-row" id="dash-metrics"></div>
+      <div class="section-label">TODAY'S TASKS</div>
+      <div id="dash-today"></div>
+      <div class="divider"></div>
+      <div class="section-label">TRACK PROGRESS</div>
+      <div id="dash-progress"></div>
+    </div>
+
+    <!-- TASKS -->
+    <div id="s-tasks" class="section">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-plus ic"></i>New task</div>
+        <input type="text" id="ti" placeholder="What needs to get done?" style="margin-bottom:10px">
+        <div class="chips" id="chip-row" style="margin-bottom:12px"></div>
+        <div class="form-row">
+          <input type="date" id="td">
+        </div>
+        <button class="btn btn-accent" id="add-task-btn"><i class="ti ti-plus"></i>Add task</button>
+      </div>
+      <div class="section-label" style="margin-top:6px">PENDING</div>
+      <div id="t-pending"></div>
+      <div class="divider"></div>
+      <div class="section-label">COMPLETED</div>
+      <div id="t-done"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="s-progress" class="section">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-edit ic"></i>Update a track</div>
+        <div class="form-row" style="margin-bottom:10px">
+          <select id="pt"></select>
+          <input type="number" id="pv" min="0" max="100" placeholder="0–100 %" style="max-width:110px">
+        </div>
+        <input type="text" id="pn" placeholder="Note what you did (optional)" style="margin-bottom:10px">
+        <button class="btn btn-accent" id="save-prog-btn"><i class="ti ti-check"></i>Save</button>
+      </div>
+      <div id="prog-tracks"></div>
+    </div>
+
+    <!-- LOG -->
+    <div id="s-log" class="section">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-pencil ic"></i>New entry</div>
+        <textarea id="lt" placeholder="What did you work on today? Wins, blockers, ideas..."></textarea>
+        <div class="form-row" style="margin-top:10px">
+          <input type="date" id="ld">
+        </div>
+        <button class="btn btn-accent" id="add-log-btn"><i class="ti ti-plus"></i>Add entry</button>
+      </div>
+      <div id="log-list"></div>
+    </div>
+
+    <!-- TRACKS -->
+    <div id="s-tracks" class="section">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-plus ic"></i>New track</div>
+        <div class="hint-text">A track is one goal or area of your life — career, fitness, a side project, anything.</div>
+        <input type="text" id="track-name-input" placeholder="Track name, e.g. Fitness, Career, Side project" style="margin-bottom:12px">
+        <div class="template-chips" id="template-chips"></div>
+        <div class="swatches" id="swatches"></div>
+        <button class="btn btn-accent" id="add-track-btn"><i class="ti ti-plus"></i>Create track</button>
+      </div>
+      <div id="tracks-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
